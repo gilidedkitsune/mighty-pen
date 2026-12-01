@@ -52,7 +52,7 @@ Two rules specific to blogs:
 - At least two credible sources per post, internal or external.
 - Citations use the two-part inline format from tone-and-guidelines: the claim hyperlinked to its source, then a plain "(Publisher, year)" closing the sentence. No footnotes, bibliography, or works-cited list. Chicago belongs to long-form, which goes through craft. Ask cited-works to return citations in this format.
 
-Before drafting, position the post: searchable, shareable, or both (most are searchable first); the buyer stage; pillar and internal-link opportunities; and the gap competing posts leave open. For a series or a backlog, use craft's ideation workflow.
+Before drafting, position the post: searchable, shareable, or both (most are searchable first); the buyer stage; pillar and internal-link opportunities; and the gap competing posts leave open. If the post arrived with a content-strat brief, those are already answered; if a content-strat strategy file exists, answer from it. For a series, a backlog, or an audit, hand to content-strat.
 
 ---
 

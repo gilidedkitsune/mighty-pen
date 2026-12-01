@@ -4,11 +4,11 @@ description: >
   The writing agent and routing spine. Takes any request for written content (blog posts,
   customer stories, social posts, emails, website copy, long-form, ads, executive summaries,
   one-pagers, bylines, webinars, sales enablement, creator briefs, cover letters, resumes, bios,
-  LinkedIn About sections, editor pitches, personal essays, ideation), works out what kind of
+  LinkedIn About sections, editor pitches, personal essays), works out what kind of
   piece it is, asks who it's for and what it's meant to do, and runs the matching workflow
   through to a finished draft. Hands headlines to headline-lab, social posts and repurposing to
-  socialize, and blog work to blog. Trigger on "I need a [content type]", "write a", "draft a",
-  "brainstorm content ideas", "content plan", "webinar", or any request to create written
+  socialize, blog work to blog, and ideation and content strategy to content-strat. Trigger on
+  "I need a [content type]", "write a", "draft a", "webinar", or any request to create written
   content, including career documents ("cover letter", "resume bullets", "bio", "pitch an
   editor"). If the output will be read beyond this conversation, this skill applies.
 ---
@@ -46,7 +46,7 @@ Detect the content type from the user's first message, using the table below. If
 
 | Type | Trigger phrases | Workflow | Reference |
 |---|---|---|---|
-| Ideation | "brainstorm", "content ideas", "what should we write", "topic ideas", "content plan" | Ideation | `${CLAUDE_PLUGIN_ROOT}/skills/craft/references/ideation-workflow.md` |
+| Ideation and strategy | "brainstorm", "content ideas", "what should we write", "topic ideas", "content plan", "content strategy", "editorial calendar" | Delegate to **content-strat** (the content-strat plugin) | content-strat's references. If it isn't installed, say so and suggest `/plugin install content-strat@mighty-pen`. |
 | Blog | "blog post", "article", "content brief", "blog brief", "outrank" | Delegate to **blog** | blog's own references |
 | Customer story | "customer story", "case study" | Template | `${CLAUDE_PLUGIN_ROOT}/skills/content-formats/references/customer-story-template.md` |
 | Social | "social", "LinkedIn", "X post", "tweet", "thread", "Threads", "Bluesky", "Reddit", "Show HN", "caption", "Reel script" | Delegate to **socialize** | socialize's platform references |
@@ -72,7 +72,6 @@ Detect the content type from the user's first message, using the table below. If
 **Folded types** (no standalone row): research reports run as Long-form with findings first. Event copy (conference, meetup, booth) is built from the Email, Social, and Website rules: short, punchy, one call to action, with date and time formatted for the region.
 
 **Workflow depth:**
-- **Ideation:** promise, strategy intake, research, ideas, prioritize, hand off to writing.
 - **Full:** promise, intake, research, outline, draft, edit, present.
 - **Medium:** promise, intake, outline, draft, edit, present. No deep research.
 - **Light:** promise, intake, draft, edit, present. No research or outline.
@@ -101,7 +100,7 @@ The three answers become the promise (prose-craft pass 1), one sentence that goe
 Infer the mode from the request first:
 
 - **Quick:** "quick," "fast," "just need a," "rough draft," "knock it out," source material already attached, or any Light type (email).
-- **Full workflow:** "full workflow," "deep dive," "SEO research," "the works," "let's do this right," ideation, or a request that names a voice, a Schwartz lens, or an edit pass.
+- **Full workflow:** "full workflow," "deep dive," "SEO research," "the works," "let's do this right," a brief handed over from content-strat, or a request that names a voice, a Schwartz lens, or an edit pass.
 
 If the signals are clear, state the mode and go ("This reads as a quick one. I'll skip the outline and get you clean copy."). The user can override. If they're unclear, ask in AskUserQuestion: **Quick** (promise, source material, clean copy back) or **Full** (the complete workflow, with research, an outline, and the edit menu).
 
@@ -143,7 +142,9 @@ If cited-works isn't installed, apply its core rule by hand: cite the origin, no
 
 ### Content strategy check (web, ad, and long-form)
 
-Position the piece in the broader plan: which content pillar it belongs to, where internal links go, and what angle this piece adds that doesn't exist yet. That last one is the research half of the promise.
+Position the piece in the broader plan by running content-strat's strategy check: the pillar it serves and its internal-link targets, the buying-committee role and trigger it serves, the content gap sentence (the research half of the promise), and the jobs the piece does. It answers from the saved strategy file when one exists. If the piece arrived with a content-strat brief, the check is already done; don't rerun it.
+
+If content-strat isn't installed, answer the essentials here: which content pillar the piece belongs to, where internal links go, and what angle this piece adds that doesn't exist yet.
 
 ### Customer language (Full workflow; lean-in types)
 
@@ -359,7 +360,7 @@ The optional passes (the Schwartz re-angle, Ogilvy, search-weave, red-pen) were 
 
 ## Other workflows
 
-**Ideation** (research and strategy, no drafting): run `${CLAUDE_PLUGIN_ROOT}/skills/craft/references/ideation-workflow.md`. The promise still comes first, and the ideas hand off to the writing workflow.
+**Ideation and content strategy** moved to the **content-strat** plugin: ideation, the B2B content strategy, editorial planning, content audits, distribution planning, and measurement. Route those requests there. When content-strat hands back a brief for a chosen idea, run the normal workflow for its content type; the brief pre-answers the promise questions, so confirm them in one round instead of asking fresh.
 
 **Draft revision** (tightening a draft that already exists, or updating published content, on requests like "revise this," "tighten this up," "simplify," or "check readability"): go to Step 5. red-pen owns the readability analysis against the reader's band and runs the script rather than estimating. Take its redline, re-run the no-slops gate, and present the revised draft with a before-and-after readability comparison.
 

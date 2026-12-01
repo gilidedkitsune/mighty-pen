@@ -30,6 +30,14 @@ KIT = ["craft", "tone-and-guidelines", "voice-profiles",
 STANDALONE = ["red-pen"]
 RESEARCH = ["cited-works"]
 INSIGHTS = ["seo-geo", "aeo-insights"]
+STRAT = ["content-strat"]
+
+# Reference files content-strat shares with craft. Installed plugins can't read
+# across plugin roots, so build copies craft's versions into content-strat on
+# every run (craft stays the single source of truth) and repoints any craft
+# path inside them.
+SHARED_REFS = ["schwartz-copywriting.md", "schwartz-5x5-matrix.md",
+               "jtbd-four-forces.md", "voc-message-mining.md"]
 
 EXCLUDE_NAMES  = {".last-source-check", ".DS_Store", "__pycache__", ".git"}
 EXCLUDE_SUFFIX = (".pyc",)
@@ -89,6 +97,18 @@ def build_plugin(plugin_name, skill_list, description):
         fh.write("\n")
     print("  built plugin %-18s (%d skills)" % (plugin_name, len(skill_list)))
 
+def sync_shared_refs():
+    src = os.path.join(REPO, "plugins", "fresh-ink", "skills", "craft", "references")
+    dst = os.path.join(REPO, "plugins", "content-strat", "skills", "content-strat", "references")
+    os.makedirs(dst, exist_ok=True)
+    for name in SHARED_REFS:
+        with open(os.path.join(src, name), encoding="utf-8") as fh:
+            t = fh.read()
+        t = t.replace("/skills/craft/references/", "/skills/content-strat/references/")
+        with open(os.path.join(dst, name), "w", encoding="utf-8") as fh:
+            fh.write(t)
+    print("  synced %d shared refs craft -> content-strat" % len(SHARED_REFS))
+
 def main():
     build_plugin("fresh-ink", KIT,
         "The make-it kit: routing spine, three voice registers (personal, professional, "
@@ -108,10 +128,15 @@ def main():
         "The measure-it tool: live GA4 and Search Console numbers, the SEO tool map, and "
         "AI-answer visibility (named vs cited, term winnability, before-and-after). Dormant "
         "until wired: without a connection it says so and stays out of the way.")
+    build_plugin("content-strat", STRAT,
+        "The plan-it tool: a B2B content strategist. ICP and buying committee, "
+        "positioning and point of view, pillars, ideation, editorial planning, "
+        "content audits, distribution, and measurement tied to pipeline.")
+    sync_shared_refs()
     marketplace = {
         "name": "mighty-pen",
         "owner": {"name": "Taylor"},
-        "description": "Personal writing and editing skills: research, draft, and edit.",
+        "description": "Personal writing and editing skills: plan, research, draft, and edit.",
         "plugins": [
             {"name": "fresh-ink", "source": "./plugins/fresh-ink",
              "description": "The make-it kit: routing spine + craft + three voice registers + formats + headlines + social + SEO/AEO structure.",
@@ -124,6 +149,9 @@ def main():
              "version": VERSION},
             {"name": "insights", "source": "./plugins/insights",
              "description": "The measure-it tool: GA4, Search Console, and AI-answer visibility. Dormant until wired.",
+             "version": VERSION},
+            {"name": "content-strat", "source": "./plugins/content-strat",
+             "description": "The plan-it tool: B2B content strategy, ideation, editorial plans, audits, distribution, measurement.",
              "version": VERSION},
         ],
     }

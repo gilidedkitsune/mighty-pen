@@ -37,6 +37,13 @@ source's current terms yourself.
 **Platform mechanics** (`plugins/insights/`, socialize references)
 - X's open-sourced ranking code, xai-org/x-algorithm, used as a reference for what the ranker scores. The weights are not published there.
 
+**B2B content strategy** (`plugins/content-strat/`)
+- coreyhaines31/marketingskills, `skills/content-strategy` and `skills/product-marketing`, MIT License (© Corey Haines). Weighted idea scoring, buyer-stage keyword modifiers, the persistent marketing-context file, and the distribution model.
+- Fearofsnakes/pmm-skillset (Gab Bujold), `icp-definition`, `positioning-audit`, `messaging-hierarchy`, MIT License. The four-layer ICP and anti-ICP, positioning debt, and the traceable messaging hierarchy.
+- the-nam-shub/e5-real-skills (Exit Five podcast practices). No license, so studied for ideas only; no text taken. Practices are credited to the named guests.
+- Research and books paraphrased, figures cited as directional: Ehrenberg-Bass Institute and the B2B Institute (the 95:5 rule, category entry points), Gartner and 6sense buyer research, Dixon and McKenna's *The JOLT Effect*, April Dunford's *Obviously Awesome*.
+- Full list and links: `plugins/content-strat/skills/content-strat/references/sources.md`.
+
 ## Public facts and examples
 
 Historical campaign examples used in teaching material (for instance in no-slops' slop-vs-gold file) are paraphrased and cited by name and year. They're public record, but the lines themselves belong to their owners and aren't reproduced at length.

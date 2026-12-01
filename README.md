@@ -1,7 +1,8 @@
 # Mighty Pen
 
-Three Claude Code plugins for written content, plus an optional fourth for data. One researches, one writes, one edits. Install the three and they form a find-then-make-then-fix workflow; add Insights if you have analytics to connect.
+Four Claude Code plugins for written content, plus an optional fifth for data. One plans, one researches, one writes, one edits. Install the four and they form a plan-then-find-then-make-then-fix workflow; add Insights if you have analytics to connect.
 
+- **content-strat** plans: a B2B content strategist for the ICP and buying committee, positioning and point of view, pillars, ideation, editorial plans, content audits, distribution, and measurement tied to pipeline.
 - **cited-works** researches: stats, quotes, and sources traced to their primary origin, with a do-not-cite trap list and ready-to-use citations.
 - **fresh-ink** writes the draft (10 skills behind one routing spine).
 - **red-pen** edits the draft (verdict-first review, then quick-fix or full report; developmental and proofread-only modes too).
@@ -11,6 +12,7 @@ Three Claude Code plugins for written content, plus an optional fourth for data.
 
 | Plugin | Role | Skills |
 |---|---|---|
+| **content-strat** | Plan: strategy, ideation, editorial planning | content-strat |
 | **cited-works** | Find: research and fact-checking | cited-works |
 | **fresh-ink** | Make: writing | craft, tone-and-guidelines, voice-profiles, content-formats, blog, ogilvy-copywriting, no-slops, search-weave, headline-lab, socialize |
 | **red-pen** | Fix: editing | red-pen |
@@ -18,13 +20,14 @@ Three Claude Code plugins for written content, plus an optional fourth for data.
 
 ## Install (one time)
 
-In Claude Code, add this marketplace, then install the three core plugins:
+In Claude Code, add this marketplace, then install the four core plugins:
 
 ```
 /plugin marketplace add gilidedkitsune/mighty-pen
 /plugin install cited-works@mighty-pen
 /plugin install fresh-ink@mighty-pen
 /plugin install red-pen@mighty-pen
+/plugin install content-strat@mighty-pen
 ```
 
 Optional, if you'll connect GA4, Search Console, or an AI-visibility tool:
@@ -41,6 +44,7 @@ You will be asked to trust the marketplace the first time. After that you are se
 
 The skills **trigger automatically** when you describe a task, so most of the time you just talk:
 
+- "Build our content strategy", "what should we write next quarter", or "audit our blog" starts content-strat.
 - "Find stats for this piece" or "what's the competitive landscape" starts cited-works.
 - "Draft a customer story about a team that shipped in a weekend" starts fresh-ink.
 - "Edit this" with a pasted draft starts red-pen. "Proofread this" or "developmental edit" picks its other modes.
@@ -53,6 +57,7 @@ The skills **trigger automatically** when you describe a task, so most of the ti
 To call one explicitly, plugin skills are namespaced `plugin:skill`:
 
 ```
+/content-strat:content-strat  # plan: strategy, ideas, calendar, audit
 /cited-works:cited-works      # research a claim, a stat, a landscape; fact-check a draft
 /fresh-ink:craft              # start any piece (it routes to the right skill)
 /fresh-ink:blog               # blog post, brief, optimize, or outrank
@@ -65,8 +70,9 @@ To call one explicitly, plugin skills are namespaced `plugin:skill`:
 /insights:aeo-insights        # AI-answer visibility (if wired)
 ```
 
-### The find-make-fix flow
+### The plan-find-make-fix flow
 
+0. **Plan** in content-strat. Build the strategy once (ICP, buying committee, triggers, point of view, pillars). It's saved to `~/.claude/content-strat/strategy.md`, so every later job, and craft's per-piece strategy check, reads from it. Then ideate, plan the quarter, audit what exists, and plan distribution and measurement. A chosen idea goes to fresh-ink as a brief.
 1. **Research** in cited-works, when a piece needs real stats, quotes, or a competitive landscape, not vibes. Every finding is traced to its primary source, dated, checked against the trap list, and handed back as a stat card ready to paste. fresh-ink hands its sourcing needs here by name, so there's one sourcing standard, not five.
 2. **Draft** in fresh-ink. It picks the workflow for your content type and the voice register that goes with it (personal, professional, or B2B tech buyer; or a specific person's, from voice-profiles), asks who it's for, uses the keywords and sources you give it (or Insights' data, if that's installed and wired), and treats no-slops's rules as drafting constraints from the first sentence, not a cleanup pass.
 3. **Sharpen** with the edit menu, structure first and sentences last: the no-slops gate, then whichever the piece needs (the Schwartz re-angle, the Ogilvy pass for persuasion, search-weave to work target keywords, questions, and citations into anything bound for publication), then red-pen's copyedit, then a final no-slops sweep. red-pen flags unverified claims and hands them back to cited-works to verify.
@@ -92,6 +98,21 @@ craft is the front door; it loads the others only when a job needs them.
 | socialize | Social posts from scratch or rebuilt from a finished piece, with one reference per platform: LinkedIn, X, Threads, Bluesky, Mastodon, Reddit, Hacker News, Instagram, TikTok, Shorts, newsletter, email |
 
 There's no persona library anymore: craft asks who a piece is for directly (role, seniority, what they already know) instead of picking from a ranked list.
+
+## What is in content-strat
+
+One skill, six jobs, plus the per-piece strategy check craft runs before drafting. It took over ideation and the strategy check from craft (craft's Full workflow is unchanged) and adds a B2B strategy layer built from a survey of the best open-source marketing skill libraries.
+
+| Job | What you get |
+|---|---|
+| Strategy | The saved strategy file: business goal, ICP and anti-ICP, buying committee, triggers, positioning, point of view, content mission, pillars, channels, measures |
+| Ideation | A scored, prioritized idea list with a Schwartz angle per idea, ready to hand to craft |
+| Editorial plan | A quarter of tentpoles and supporting pieces, as a paste-ready calendar table plus briefs |
+| Audit and gap analysis | Keep / refresh / consolidate / retire decisions, plus the gap grid by committee role, stage, and trigger |
+| Distribution | The atomization map per flagship and channel bets by committee role, including people and dark social |
+| Measurement | The metric ladder, attribution by funnel stage, self-reported attribution, and the per-pillar scorecard |
+
+The Schwartz, JTBD, and customer-language references ship in both content-strat and fresh-ink, because installed plugins can't read each other's files. craft's copies are the source of truth; `build.py` copies them into content-strat on every build.
 
 ## What is in insights (optional)
 
@@ -120,7 +141,7 @@ To skip the questions in future sessions, let it save your answers to your CLAUD
 
 ## Credits and licenses
 
-Outside sources, their licenses, and what each one contributed are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). That includes the concreteness word norms used by red-pen (a research dataset whose header says "research use"), and the MIT-licensed skills whose structure and ideas informed socialize and no-slops. The Wikipedia-derived AI-tell catalog in no-slops is CC BY-SA, which carries share-alike terms.
+Outside sources, their licenses, and what each one contributed are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). That includes the concreteness word norms used by red-pen (a research dataset whose header says "research use"), and the MIT-licensed skills whose structure and ideas informed socialize, no-slops, and content-strat. The Wikipedia-derived AI-tell catalog in no-slops is CC BY-SA, which carries share-alike terms.
 
 ## Getting updates
 
@@ -130,6 +151,7 @@ When a new version is pushed, you receive it automatically on next launch, or pu
 /plugin update cited-works@mighty-pen
 /plugin update fresh-ink@mighty-pen
 /plugin update red-pen@mighty-pen
+/plugin update content-strat@mighty-pen
 /plugin update insights@mighty-pen     # if installed
 ```
 
