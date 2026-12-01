@@ -112,7 +112,7 @@ One skill, six jobs, plus the per-piece strategy check craft runs before draftin
 | Distribution | The atomization map per flagship and channel bets by committee role, including people and dark social |
 | Measurement | The metric ladder, attribution by funnel stage, self-reported attribution, and the per-pillar scorecard |
 
-The Schwartz, JTBD, and customer-language references ship in both content-strat and fresh-ink, because installed plugins can't read each other's files. craft's copies are the source of truth; `build.py` copies them into content-strat on every build.
+The Schwartz, JTBD, and customer-language references ship in both content-strat and fresh-ink, because installed plugins can't read each other's files. There is no build step, so change both copies together. They are identical except for one path in `schwartz-copywriting.md`, which points at its own plugin's folder.
 
 ## What is in insights (optional)
 
@@ -157,11 +157,11 @@ When a new version is pushed, you receive it automatically on next launch, or pu
 
 ## For the maintainer
 
-The plugin copies are **generated** from the live skills in `~/.claude/skills/` by `build.py`, which rewrites every cross-skill path to the `${CLAUDE_PLUGIN_ROOT}` form that installed plugins require. The live skills stay the single source of truth. To ship an update:
+The plugin files in this repo are the source. Edit them directly; nothing generates them. To ship an update:
 
-1. Edit the skills in `~/.claude/skills/` as usual.
-2. Regenerate with a bumped version, higher than the current one: `python3 build.py 2.8.0`
-3. Commit and push (or publish from GitHub Desktop).
+1. Edit the skill files under `plugins/`. If you change one of the four shared references (the Schwartz files, JTBD, customer-language mining), change it in both craft and content-strat.
+2. Bump the version, higher than the current one, in each changed plugin's `plugin.json` and in `.claude-plugin/marketplace.json`.
+3. Commit and push.
 
 Bumping the version is what triggers teammates' updates. Pushing new commits without a version bump will not deliver changes.
 
