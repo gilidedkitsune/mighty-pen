@@ -93,7 +93,7 @@ Journalists, publications, podcasts, newsletters, and analysts in a given space.
 
 ### 5. Verify a draft: "fact-check this before it ships"
 
-The reverse of job 1: the piece already exists, and each claim has to hold up. The writing skills, red-pen in particular, hand unverified claims here. Users can also ask for it directly.
+The reverse of job 1: the piece already exists, and each claim has to hold up. The writing skills, red-mark in particular, hand unverified claims here. Users can also ask for it directly.
 
 1. **Extract.** List every checkable claim in order: numbers, dates, names, titles, quotes, attributions, causal claims ("X led to Y"), superlatives ("the first," "the largest"), and anything about a competitor. Leave out opinion that's clearly labeled as opinion.
 2. **Check each one** against the sourcing rules: trace it to the origin, confirm the figure and its wording, confirm the date, screen the do-not-cite list, and check that the source actually says what the sentence says.

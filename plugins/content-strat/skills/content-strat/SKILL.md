@@ -12,7 +12,7 @@ description: >
   ideas", "what should we write", "topic ideas", "content pillars", "content audit", "content gap",
   "who is our content for", "buying committee", "distribution plan", "how do we measure content",
   "content ROI", or "why isn't our content driving pipeline". Do NOT use for drafting a piece
-  (craft), editing one (red-pen), sourcing stats (cited-works), or pulling analytics (insights).
+  (craft), editing one (red-mark), sourcing stats (cited-works), or pulling analytics (insights).
 ---
 
 # Content Strat
@@ -116,7 +116,7 @@ content-strat plans; the other mighty-pen plugins make, check, and measure. Hand
 - **To craft** (fresh-ink): when the user picks an idea or a tentpole and wants it drafted. Pass the pillar, the committee role, the stage, the trigger, the content gap sentence, and the Schwartz angle; craft's promise questions are then mostly pre-answered. Blogs go through craft to the `blog` skill; social cuts from the distribution plan go to `socialize`.
 - **To cited-works:** when a strategy, an idea, or an audit needs real numbers (market stats, competitor intel, analyst data). Never fabricate a statistic to make a strategy look grounded.
 - **To insights** (`seo-geo` and `aeo-insights`): for keyword volumes, SERP data, clusters, the site's own GA4 and Search Console numbers, and AI-answer visibility. Only use what's wired; ask the user for the rest.
-- **To red-pen:** a strategy document going to leadership deserves a copyedit like any other piece.
+- **To red-mark:** a strategy document going to leadership deserves a copyedit like any other piece.
 
 If one of those plugins isn't installed, say so in one line and carry on with what this skill can do.
 

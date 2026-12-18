@@ -8,7 +8,7 @@ description: >
   engines rank the piece and AI answer engines (ChatGPT, Perplexity, AI Overviews, Gemini,
   Claude) can lift and credit it. Never keyword-stuffs; voice and accuracy win every
   disagreement. Runs by default on every blog post and web page bound for publication, after the
-  no-slops gate and before red-pen. Trigger on "SEO pass", "AEO pass", "GEO pass", "work in
+  no-slops gate and before red-mark. Trigger on "SEO pass", "AEO pass", "GEO pass", "work in
   these keywords", "optimize for AI citations", "make this citable", "is this AEO-ready", or
   "search-weave". Needs no data connection; uses the Insights plugin's data when it's installed
   and wired.
@@ -71,11 +71,11 @@ If a factual claim can't be verified before publishing (a feature awaiting confi
 - **Natural or nowhere.** A keyword goes where a person would use the phrase. If it reads forced, leave it out and say so; a stuffed page loses both the reader and the ranking.
 - **Voice wins.** When structure and the voice guide disagree, the voice guide wins. When either disagrees with accuracy, accuracy wins.
 - **Protect what's load-bearing:** honest "what's hard about this" sections, deliberate refrains, verbatim quotes. They're citation magnets and trust builders; sanding them off makes the piece worse.
-- **Readability still gates.** The piece stays inside the target reader's Flesch band. red-pen checks it next.
+- **Readability still gates.** The piece stays inside the target reader's Flesch band. red-mark checks it next.
 
 ## Output
 1. **Inputs used:** the term, keywords, questions, and citations, and where each came from (the user, the draft, cited-works, or Insights). If Insights supplied a baseline, state it with its window.
-2. **Numbered findings** in red-pen's format (🔴 Red 1 / 🟡 Yellow 2 / 🔵 Blue 3, stable numbers), tagged by pass: Term, Tree, Answer-first, Definition, Receipts, Liftable, FAQ, Freshness, Glaze. Red: it can't rank or be cited, or it makes an unsafe claim. Yellow: a lever left unpulled. Blue: polish.
+2. **Numbered findings** in red-mark's format (🔴 Red 1 / 🟡 Yellow 2 / 🔵 Blue 3, stable numbers), tagged by pass: Term, Tree, Answer-first, Definition, Receipts, Liftable, FAQ, Freshness, Glaze. Red: it can't rank or be cited, or it makes an unsafe claim. Yellow: a lever left unpulled. Blue: polish.
 3. **Where each keyword landed**, and any you left out because it didn't fit.
 4. **The checklist:** each pass as pass, warn, or fail, with one line of detail.
 5. **What was protected.**

@@ -25,4 +25,4 @@ Collect all four forces in the customer's language. Then build the draft around 
 
 The most common conversion miss is copy that is all pull, names no incumbent, and raises no fear of switching. If the piece addresses neither an anxiety nor a habit, that's the gap to close first.
 
-red-pen can flag conversion copy that's all pull, with nothing on anxiety or habit.
+red-mark can flag conversion copy that's all pull, with nothing on anxiety or habit.

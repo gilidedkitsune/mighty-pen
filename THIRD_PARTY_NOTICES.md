@@ -7,9 +7,9 @@ source's current terms yourself.
 
 ## Data
 
-**Concreteness norms** (`plugins/red-pen/skills/red-pen/scripts/concreteness.csv`)
+**Concreteness norms** (`plugins/red-mark/skills/red-mark/scripts/concreteness.csv`)
 - Source: Brysbaert, M., Warriner, A. B., & Kuperman, V. (2014). Concreteness ratings for 40 thousand generally known English word lemmas. *Behavior Research Methods*, 46(3).
-- Used for: the concreteness score in red-pen's readability script.
+- Used for: the concreteness score in red-mark's readability script.
 - Terms: the file's own header says "CC-derived, research use." Confirm the dataset's current license before any commercial use.
 
 ## Reference catalogs and frameworks

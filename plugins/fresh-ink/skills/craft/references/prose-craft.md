@@ -44,7 +44,7 @@ The opening sets the whole piece's direction and makes a promise about what kind
 
 Five rules, applied as you write.
 
-**The doer is the subject, the action is the verb.** Nouns ending in -tion, -ment, -ness, or -ity are often verbs disguised as nouns, and they drag the sentence into abstraction. "The implementation of the migration produced improved build times" hides both the actor and the action. "We migrated, and builds got faster" hides nothing. red-pen catches these during edits; write them out in the first draft.
+**The doer is the subject, the action is the verb.** Nouns ending in -tion, -ment, -ness, or -ity are often verbs disguised as nouns, and they drag the sentence into abstraction. "The implementation of the migration produced improved build times" hides both the actor and the action. "We migrated, and builds got faster" hides nothing. red-mark catches these during edits; write them out in the first draft.
 
 **Subject and verb in the first six words.** Qualify after you've said who did what. A sentence that opens with three clauses of hedging makes the reader wait for the point.
 
@@ -81,7 +81,7 @@ Uniform sentence length makes clean copy sound lifeless. Vary it, and the senten
 
 **One move per paragraph.** Make one claim, prove one claim, or turn the argument once. A paragraph that does all three is three paragraphs sharing a page. The topic sentence names the move, and the rest carries it out.
 
-**Give each sentence a link backward.** Open each sentence with something the reader already holds (a word, a name, an idea from the last sentence) and close with the new thing. When a sentence opens on a subject nothing introduced, the reader feels a jolt, which is what people mean by "it doesn't flow." red-pen's cohesion check finds these in a finished draft; drafting with the link in place means there's nothing to find.
+**Give each sentence a link backward.** Open each sentence with something the reader already holds (a word, a name, an idea from the last sentence) and close with the new thing. When a sentence opens on a subject nothing introduced, the reader feels a jolt, which is what people mean by "it doesn't flow." red-mark's cohesion check finds these in a finished draft; drafting with the link in place means there's nothing to find.
 
 **Join with "but" or "therefore," not "and then."** If a paragraph could open with "additionally," it hasn't earned its spot. It should either push back on what came before (but) or follow from it (therefore, so). A run of "and then" paragraphs is a list dressed as an argument: either make each one a real turn or merge it into a neighbor.
 
@@ -121,6 +121,6 @@ Track the cut rate. Under 5% suggests the pass didn't really happen. Over 25% me
 | **no-slops** | What a tell looks like, plus the 35/50 gate | Before drafting (pass 0), and as the final check |
 | **tone-and-guidelines** | Voice, house style, the three-rules test | Always |
 | **slop-vs-gold.md** | The standard, shown by example | Before drafting |
-| **red-pen** | The same principles, applied as diagnostics to a finished draft | Edit time |
+| **red-mark** | The same principles, applied as diagnostics to a finished draft | Edit time |
 
-red-pen's lenses (stress position, cohesion, thought verbs, stance) are these rules applied to a draft that already exists. If red-pen keeps flagging the same lens, reread the matching section here: the fix belongs in drafting.
+red-mark's lenses (stress position, cohesion, thought verbs, stance) are these rules applied to a draft that already exists. If red-mark keeps flagging the same lens, reread the matching section here: the fix belongs in drafting.

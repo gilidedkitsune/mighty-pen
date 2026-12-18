@@ -285,7 +285,7 @@ For several audiences, produce a full set per audience, labeled by audience and 
 - **Truth gate:** build the proof bank first, per the template. Never add a skill, credential, or result that the source material doesn't support. Ask instead.
 - Tailored to one target. With a job description, pull its top five requirements first, and answer each with proof or flag it as a gap.
 - Numbers first: result, scale, and timeframe ahead of the color.
-- Run red-pen in Proofread-only mode before anything is sent. A typo in a cover letter costs the job.
+- Run red-mark in Proofread-only mode before anything is sent. A typo in a cover letter costs the job.
 
 #### Personal essay-specific
 - Personal register (tone-and-guidelines, Register 1), at full strength.
@@ -293,7 +293,7 @@ For several audiences, produce a full set per audience, labeled by audience and 
 - Scene first. Reflection earns its place once the reader is in the room.
 - Specifics carry it: names, objects, prices, the exact words someone used.
 - End on an image or a turn, not a moral. If the piece ends by explaining itself, cut the last paragraph and check whether the one before is the real ending.
-- For a long draft, red-pen's Developmental mode comes first: structure before sentences.
+- For a long draft, red-mark's Developmental mode comes first: structure before sentences.
 
 #### Creator brief-specific
 - Follow `${CLAUDE_PLUGIN_ROOT}/skills/content-formats/references/creator-brief-template.md`: its nine sections, guardrails, and the bar it sets. A creator should be able to deliver from it with no follow-up call.
@@ -310,7 +310,7 @@ The draft is finished. Editing is separate work, applied to a draft that already
 2. **5b. Schwartz re-angle** (optional). Changes the headline, lead, and structure, so it runs before anything that polishes them.
 3. **5c. Ogilvy review** (default for some types). Promise, proof, and headline: what the piece says.
 4. **5d. search-weave** (published web content). Works the keywords, questions, and citations into the structure.
-5. **5e. red-pen** (anything going to publish). The line-level copyedit, last, once the structure has stopped moving.
+5. **5e. red-mark** (anything going to publish). The line-level copyedit, last, once the structure has stopped moving.
 6. **5f. Final sweep** (mandatory). no-slops's mechanical sweep again, because every rewrite is a fresh chance for a tell.
 
 Skip any optional pass the piece doesn't need. Never reorder the ones that run.
@@ -335,9 +335,9 @@ This is an edit, not a voice change. It applies on top of whatever voice the dra
 
 Every published blog post and web page goes through `search-weave` before the copyedit. It asks for the target keywords, the questions the piece should answer, and the citations to include (or pulls them from Insights, when that's installed and connected). Then it works them into the finished draft: question-shaped headers, answer-first sections, a definition block, attributed claims, liftable formats, an FAQ, and dated facts. It's a structural pass, not a rewrite. It never stuffs keywords, and voice and accuracy win every disagreement.
 
-### 5e. red-pen (the copyedit, last)
+### 5e. red-mark (the copyedit, last)
 
-For anything going to publish, or when the user asks to "tighten," "edit," "redline," or "check readability," hand the draft to `red-pen`. It runs last because line edits on a structure that's still moving get thrown away. red-pen owns the diagnostic lenses (lead, stress position, cohesion, rhythm, kicker, thought verbs, stance, claims and proof), the readability script against the reader's target band, and the numbered findings. Pick the mode that fits: the default verdict and reds; Developmental for a long draft whose structure is still open (run that before 5b instead); or Proofread-only for a finished piece. If red-pen keeps flagging the same lens, the fix belongs in drafting: reread the matching section of `${CLAUDE_PLUGIN_ROOT}/skills/craft/references/prose-craft.md`.
+For anything going to publish, or when the user asks to "tighten," "edit," "redline," or "check readability," hand the draft to `red-mark`. It runs last because line edits on a structure that's still moving get thrown away. red-mark owns the diagnostic lenses (lead, stress position, cohesion, rhythm, kicker, thought verbs, stance, claims and proof), the readability script against the reader's target band, and the numbered findings. Pick the mode that fits: the default verdict and reds; Developmental for a long draft whose structure is still open (run that before 5b instead); or Proofread-only for a finished piece. If red-mark keeps flagging the same lens, the fix belongs in drafting: reread the matching section of `${CLAUDE_PLUGIN_ROOT}/skills/craft/references/prose-craft.md`.
 
 ### 5f. Final sweep (mandatory)
 
@@ -352,7 +352,7 @@ Deliver clean, ready-to-use copy:
 - The full content, formatted
 - A meta description under 160 characters for anything published on the web
 
-The optional passes (the Schwartz re-angle, Ogilvy, search-weave, red-pen) were offered in Step 5. Don't offer them again unless the user asks.
+The optional passes (the Schwartz re-angle, Ogilvy, search-weave, red-mark) were offered in Step 5. Don't offer them again unless the user asks.
 
 **Export:** if the user wants a file, ask where it should go and in what format. A `.docx` through the `anthropic-skills:docx` skill is the usual choice. Use any local folder, synced cloud folder, or connected docs tool. If the destination needs a tool that isn't connected, save the file locally and say where. For Google Drive, upload the finished `.docx` rather than building a native Google Doc through a connector, which tends to lose formatting. Webinar packages can go to a connected team wiki instead (see Webinar-specific in Step 4).
 
@@ -362,7 +362,7 @@ The optional passes (the Schwartz re-angle, Ogilvy, search-weave, red-pen) were 
 
 **Ideation and content strategy** moved to the **content-strat** plugin: ideation, the B2B content strategy, editorial planning, content audits, distribution planning, and measurement. Route those requests there. When content-strat hands back a brief for a chosen idea, run the normal workflow for its content type; the brief pre-answers the promise questions, so confirm them in one round instead of asking fresh.
 
-**Draft revision** (tightening a draft that already exists, or updating published content, on requests like "revise this," "tighten this up," "simplify," or "check readability"): go to Step 5. red-pen owns the readability analysis against the reader's band and runs the script rather than estimating. Take its redline, re-run the no-slops gate, and present the revised draft with a before-and-after readability comparison.
+**Draft revision** (tightening a draft that already exists, or updating published content, on requests like "revise this," "tighten this up," "simplify," or "check readability"): go to Step 5. red-mark owns the readability analysis against the reader's band and runs the script rather than estimating. Take its redline, re-run the no-slops gate, and present the revised draft with a before-and-after readability comparison.
 
 **Google Doc as a template:** if the user gives a Google Doc URL as the template, export its text (append `/export?format=txt` to the base URL, before `/edit`), map its sections, draft each section to match its placeholders, and present the result section by section for review.
 

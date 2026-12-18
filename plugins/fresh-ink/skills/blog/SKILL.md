@@ -169,7 +169,7 @@ These are the same passes, in the same order, as craft's Step 5. Structure first
 1. **Schwartz re-angle**, when the substance is right and the opening isn't. Rewrite the headline, lead, and structure to the reader's position. If only the headline needs work, use `headline-lab` instead.
 2. **Ogilvy review**, on request. Run the diagnostic questions against the finished post. This is an edit of the post, not a second draft.
 3. **search-weave**, for every published post. It works the keywords, questions, and citations into the structure.
-4. **red-pen**, for anything going to publish, always last. It handles the line-level copyedit and readability against the reader's band.
+4. **red-mark**, for anything going to publish, always last. It handles the line-level copyedit and readability against the reader's band.
 5. **Final sweep**, whenever any of the passes above ran: no-slops's mechanical sweep on the final text.
 
 Skip any pass the post doesn't need, but never change the order of the ones that run.

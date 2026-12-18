@@ -72,7 +72,7 @@ The nine sections also form a transformation arc: ordinary world and need (secti
 - Is there specific detail where there's summary? "The deploy failed at 2 a.m. for the third night in a row" beats "deployments were unreliable."
 - Is a named person carrying the story, or is it narrated from nowhere?
 
-If the draft summarizes where it should show, fix that first. (red-pen's narrative checks catch the same thing on a finished draft.)
+If the draft summarizes where it should show, fix that first. (red-mark's narrative checks catch the same thing on a finished draft.)
 
 ---
 

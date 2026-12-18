@@ -150,7 +150,7 @@ Reread the revised text, not the original: rewrites introduce their own tells (a
 
 ## 9. Severity, channels, and what to preserve
 
-**Severity** (lines up with red-pen's Red, Yellow, Blue):
+**Severity** (lines up with red-mark's Red, Yellow, Blue):
 - **P0 / Red:** §0 artifacts, and vague attribution holding up a factual claim. Never ships.
 - **P1 / Yellow:** Tier 1 words, kill-on-sight phrases, and the §2 structures. Fixed before anyone sees the draft.
 - **P2 / Blue:** Tier 2 and 3 density, rhythm, texture (§4 to §6). Fixed in revision, with judgment.
