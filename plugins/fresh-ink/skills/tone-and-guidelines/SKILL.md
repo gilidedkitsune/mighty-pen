@@ -135,8 +135,8 @@ For readers evaluating a technical product: CTOs, engineering VPs, platform and 
 ### Active and passive voice
 Active by default; passive only on purpose. The rule and its one exception are in no-slops §3 (Active voice).
 
-### Serial comma
-Use it everywhere.
+### Oxford comma
+Always use the Oxford comma: all the time, with no exceptions, ever, for any reason. This applies to all content in every register.
 
 ### Headlines and subheads
 Sentence case for all headlines, headers, and subheads. Heroes and some creative assets may use title case.

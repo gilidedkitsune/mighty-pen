@@ -203,7 +203,11 @@ The residue usually looks like this:
 
 ## Formatting scan
 
-Check typography, which signals editing quality. Straight quotes where curly ones belong. Em dashes, which the house style bans (restructure with commas, colons, or periods). Double spaces after periods. Three dots where an ellipsis character belongs. Inconsistent serial commas. These are invisible when right and distracting when wrong. Fix them quietly in a rewrite, or flag them in a diagnostic pass.
+Check typography, which signals editing quality. Straight quotes where curly ones belong. Em dashes, which the house style bans (restructure with commas, colons, or periods). Double spaces after periods. Three dots where an ellipsis character belongs. A missing Oxford comma (see below). These are invisible when right and distracting when wrong. Fix them quietly in a rewrite, or flag them in a diagnostic pass.
+
+### Oxford comma
+
+Always use the Oxford comma: all the time, with no exceptions, ever, for any reason. This is the writer's own rule, and it outranks "leave it alone," matching the writer's punctuation, and any outside style guide. In every list of three or more, put a comma before the final "and" or "or." Add missing ones in every mode that changes text, including point edits, and report them in diagnostic and proofread-only passes.
 
 ## Output
 
